@@ -1,0 +1,13 @@
+{
+  "name": "consent-portal-sms",
+  "version": "1.0.0",
+  "description": "Aesthetic consent portal with Fast2SMS OTP backend",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "node-fetch": "^2.6.7"
+  }
+}

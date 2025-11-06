@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Client Authorization — Ishaan Sharma</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="dark">
+  <main class="card">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">IS</div>
+        <div class="title">
+          <div class="name">Ishaan Sharma</div>
+          <div class="role">Cybersecurity Expert & Digital Forensics Specialist</div>
+        </div>
+      </div>
+      <p class="tag">Discreet. Precise. Evidence-driven.</p>
+    </header>
+
+    <form id="intakeForm" autocomplete="off">
+      <section class="section">
+        <h2>1 — Identity</h2>
+        <p class="muted">Accurate contact info prevents impersonation. An SMS OTP will be sent to verify identity.</p>
+        <div class="field"><label>Full Legal Name</label><input name="fullName" required></div>
+        <div class="field"><label>Mobile Number (with country code, e.g. +91)</label><input name="phone" placeholder="+91xxxxxxxxxx" required></div>
+        <div class="field"><label>Email Address</label><input name="email" type="email" required></div>
+        <div class="field"><label>City, State</label><input name="location" required></div>
+      </section>
+
+      <section class="section">
+        <h2>2 — Incident</h2>
+        <div class="field"><label>Nature of Incident</label>
+          <select name="incidentType" required>
+            <option>Harassment / Threats</option>
+            <option>Identity Misuse</option>
+            <option>Account Compromise Attempt</option>
+            <option>Privacy Violation</option>
+            <option>Blackmail / Coercion</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field"><label>Detailed Description (chronological)</label><textarea name="description" rows="5" required></textarea></div>
+        <div class="field"><label>Affected Instagram Account (optional)</label><input name="instaAffected"></div>
+        <div class="field"><label>Suspected Offender Username (optional)</label><input name="instaOffender"></div>
+        <div class="field"><label>Links / Evidence (drive links)</label><textarea name="evidence" rows="3"></textarea></div>
+        <div class="field inline"><label>Immediate safety threat?</label>
+          <div class="radioWrap">
+            <label><input type="radio" name="immediate" value="Yes" required> Yes</label>
+            <label><input type="radio" name="immediate" value="No" required> No</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>3 — Consent & Scope</h2>
+        <div class="consentBox">
+<pre>I request advisory, privacy protection & evidence documentation
+from Ishaan Sharma (Cybersecurity Expert & Digital Forensics Specialist).
+
+Scope includes:
+• Account security guidance
+• Evidence preservation & reporting assistance
+• Drafting reports for law enforcement channels
+
+The consultant will NOT perform or assist in any illegal actions,
+including unauthorized access, retaliatory attacks or doxxing.</pre>
+        </div>
+        <div class="checkboxes">
+          <label><input type="checkbox" name="c1" required> I have read and understood the scope.</label>
+          <label><input type="checkbox" name="c2" required> I confirm I am not requesting illegal action.</label>
+          <label><input type="checkbox" name="c3" required> I authorize the consultant to review and advise.</label>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button type="submit" class="btn">Request verification</button>
+        <div id="status" class="status"></div>
+      </div>
+    </form>
+
+    <footer class="foot">By submitting you consent to advisory actions only. Data recorded for legal documentation.</footer>
+  </main>
+
+<script src="assets/script.js"></script>
+</body>
+</html>

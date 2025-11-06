@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Verify — Ishaan Sharma</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="dark">
+  <main class="card small">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">IS</div>
+        <div class="title">
+          <div class="name">Verification</div>
+          <div class="role">Complete the OTP to confirm consent</div>
+        </div>
+      </div>
+    </header>
+
+    <form id="verifyForm" autocomplete="off">
+      <div class="field"><label>Intake Token (auto-prefill from link)</label><input name="token" id="token" required></div>
+      <div class="field"><label>6-digit OTP</label><input name="otp" id="otp" required maxlength="6"></div>
+      <div class="actions"><button class="btn" type="submit">Verify</button><div id="vstatus" class="status"></div></div>
+    </form>
+
+    <footer class="foot">If the code expires request a new intake.</footer>
+  </main>
+
+<script src="assets/script.js"></script>
+<script>
+// prefill token from URL params 'token' or 't'
+(function(){
+  const params = new URLSearchParams(window.location.search);
+  const t = params.get('token') || params.get('t');
+  if(t) document.getElementById('token').value = t;
+})();
+</script>
+</body>
+</html>
